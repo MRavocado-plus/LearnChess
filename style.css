@@ -1,1 +1,37 @@
+body {         
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: #f6f2ea;
+  color: #222;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+}
 
+.page {   
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+.page .intro { 
+  margin: 0 0 20px;
+  color: #555;
+}
+
+.chess-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: inherit;   
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+} 
