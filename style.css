@@ -35,3 +35,64 @@ body {
   justify-content: space-between;
   gap: 8px;
 } 
+
+.status-text {
+  min-height: 20px;  
+  font-size: 15px; 
+  font-weight: 600;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.chess-button {
+  padding: 6px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chess-button:hover { background: #f3efe7; }
+
+.chess-button.primary {
+  background: #2b5d3f;
+  border-color: #2b5d3f;
+  color: #fff;
+}
+
+.chess-button.primary:hover { background: #234c33; }
+
+.level-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-label {
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.level-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.level-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
