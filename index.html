@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>chess vs a bot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>play chess vs a bot, 10 levels</h1>
+    <p class="intro">
+        you always play as white, pick a difficulty from 1 to 10
+        and then get a free review after your game
+    </p>
 
+    <div id="chess-game"></div>
+  </main>
+
+  <script src="sounds.js"></script>
+  <script src="pieces.js"></script>
+  <script src="moves.js"></script>
+  <script src="engine.js"></script>
+  <script src="reviews.js"></script>
+
+  <script>
+
+function start_chess_game(container) {
+  const me = white;
+
+  let game = new_game();
+  let bot_level = 5;
+  let flipped = false; 
+  let picked = -1; 
+  let options = []; 
+  let move_list = [];  
+  let move_names = [];
+  let thinking = false;
+  let last_move = null;
+  let ending = check_game_over(game);
+
+  container.innerHTML = `
+    <div class="chess-app">
+      <div class="top-bar">
+        <div class="status-text" data-part="status"></div>
+        <div class="top-buttons">
+          <button type="button" class="chess-button" data-part="new-game">New game</button>
+          <button type="button" class="chess-button" data-part="flip">Flip board</button>
+          <button type="button" class="chess-button" data-part="sound">Sound: on</button>
+        </div>
+      </div>
+      <div class="level-picker">
+        <span class="level-label">Bot level</span>
+        <div class="level-buttons" data-part="levels"></div>
+      </div>
+      <div class="play-area">
+        <div class="board-holder">
+          <div class="board" data-part="board"></div>
+          <div class="overlay" data-part="overlay" hidden>
+            <div class="overlay-card">
+              <div class="overlay-title" data-part="overlay-title"></div>
+              <div class="overlay-text" data-part="overlay-text"></div>
+              <button type="button" class="chess-button primary" data-part="play-again">Play again</button>
+            </div>
+          </div>
+          <div class="promotion-picker" data-part="promotion" hidden></div>
+        </div>
+        <div class="move-panel">
+          <div class="panel-title">Moves</div>
+          <div class="move-list" data-part="moves"></div>
+        </div>
+      </div>
+      <div class="review" data-part="review" hidden></div>
+    </div>`;
+
+  const part = name => container.querySelector(`[data-part="${name}"]`);
+  const status_div = part('status');
+  const board_div = part('board');
+  const moves_div = part('moves');
+  const overlay_div = part('overlay');
+  const promo_div = part('promotion');
+  const review_div = part('review');
+  const levels_div = part('levels');
+
+  for (let level = 1; level <= 10; level++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'level-button';
+    button.textContent = String(level);
+    button.dataset.level = String(level);
+    button.addEventListener('click', () => {
+      bot_level = level;
+      play_level_sound(level);
+      mark_level();
+    });
+    levels_div.appendChild(button);
+  }
