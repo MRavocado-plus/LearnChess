@@ -20,3 +20,73 @@
   <script src="moves.js"></script>
   <script src="engine.js"></script>
   <script src="reviews.js"></script>
+<script>
+
+function startChessGame(container) {
+  const me = WHITE;
+
+  let game = newGame();
+  let botLevel = 5;
+  let flipped = false;
+  let picked = -1;
+  let options = [];
+  let moveList = [];
+  let moveNames = [];
+  let thinking = false;
+  let lastMove = null;
+  let ending = checkGameOver(game);
+
+  container.innerHTML = `
+    <div class="chess-app">
+      <div class="top-bar">
+        <div class="status-text" data-part="status"></div>
+        <div class="top-buttons">
+          <button type="button" class="chess-button" data-part="new-game">New game</button>
+          <button type="button" class="chess-button" data-part="flip">Flip board</button>
+        </div>
+      </div>
+      <div class="level-picker">
+        <span class="level-label">Bot level</span>
+        <div class="level-buttons" data-part="levels"></div>
+      </div>
+      <div class="play-area">
+        <div class="board-holder">
+          <div class="board" data-part="board"></div>
+          <div class="overlay" data-part="overlay" hidden>
+            <div class="overlay-card">
+              <div class="overlay-title" data-part="overlay-title"></div>
+              <div class="overlay-text" data-part="overlay-text"></div>
+              <button type="button" class="chess-button primary" data-part="play-again">Play again</button>
+            </div>
+          </div>
+          <div class="promotion-picker" data-part="promotion" hidden></div>
+        </div>
+        <div class="move-panel">
+          <div class="panel-title">Moves</div>
+          <div class="move-list" data-part="moves"></div>
+        </div>
+      </div>
+      <div class="review" data-part="review" hidden></div>
+    </div>`;
+
+  const part = name => container.querySelector(`[data-part="${name}"]`);
+  const statusDiv = part('status');
+  const boardDiv = part('board');
+  const movesDiv = part('moves');
+  const overlayDiv = part('overlay');
+  const promoDiv = part('promotion');
+  const reviewDiv = part('review');
+  const levelsDiv = part('levels');
+
+  for (let level = 1; level <= 10; level++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'level-button';
+    button.textContent = String(level);
+    button.dataset.level = String(level);
+    button.addEventListener('click', () => {
+      botLevel = level;
+      markLevel();
+    });
+    levelsDiv.appendChild(button);
+  }
