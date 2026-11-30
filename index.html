@@ -143,9 +143,9 @@ function start_chess_game(container) {
     if (ending.over) {
       status_div.textContent = '';
     } else if (thinking) {
-      status_div.textContent = 'Bot is thinking...';
+      status_div.textContent = 'the bot is grinding his artificial brain...';
     } else {
-      status_div.textContent = game.turn === me ? 'Your move' : 'Bot to move';
+      status_div.textContent = game.turn === me ? 'Your move G' : 'Bot to move';
     }
   }
 
@@ -238,11 +238,11 @@ function start_chess_game(container) {
       title = 'Draw';
       text = 'By ' + ending.reason + '.';
     } else if (ending.result === 'white') {
-      title = 'You win!';
-      text = 'Checkmate.';
+      title = 'gg bro win is yours';
+      text = 'checkmate!!'
     } else {
-      title = 'Bot wins';
-      text = 'Checkmate. Drop the level and try again.';
+      title = 'bot wins';
+      text = 'checkmate, maybe try to drop the level of the bot';
     }
     part('overlay-title').textContent = title;
     part('overlay-text').textContent = text;
@@ -257,8 +257,8 @@ function start_chess_game(container) {
 
     const was_capture = move.captured !== 0 || move.flag === 'ep';
     game = do_move(game, move);
-    move_names.push(notation);
-    move_list.push({ notation, review, color });
+    move_names.push(notation); 
+    move_list.push({ notation, review , color });
     last_move = move;
     picked = -1;
     options = [];
