@@ -88,14 +88,15 @@ function start_chess_game(container) {
     button.className = 'level-button';
     button.textContent = String(level);
     button.dataset.level = String(level);
-    button.addEventListener('click', () => {
+    button.addEventListener('click', () => { 
       bot_level = level;
       play_level_sound(level);
       mark_level();
     });
     levels_div.appendChild(button);
   }
-function mark_level() {
+
+  function mark_level() {
     for (const button of levels_div.children) {
       button.classList.toggle('active', Number(button.dataset.level) === bot_level);
     }
@@ -224,3 +225,173 @@ function mark_level() {
       </div>`;
     review_div.hidden = false;
   }
+
+  function show_end() {
+    promo_div.hidden = true;
+    show_review();
+    if (!ending.over) {
+      overlay_div.hidden = true;
+      return;
+    }
+    let title, text;
+    if (ending.result === 'draw') {
+      title = 'Draw';
+      text = 'By ' + ending.reason + '.';
+    } else if (ending.result === 'white') {
+      title = 'You win!';
+      text = 'Checkmate.';
+    } else {
+      title = 'Bot wins';
+      text = 'Checkmate. Drop the level and try again.';
+    }
+    part('overlay-title').textContent = title;
+    part('overlay-text').textContent = text;
+    overlay_div.hidden = false;
+  }
+
+  function play_move(move) {
+    const color = game.turn;
+    const notation = move_text(game, move);
+    const review = review_move(game, move, color, move_names) ||
+      { cls: 'good', label: 'Good', best_notation: notation };
+
+    const was_capture = move.captured !== 0 || move.flag === 'ep';
+    game = do_move(game, move);
+    move_names.push(notation);
+    move_list.push({ notation, review, color });
+    last_move = move;
+    picked = -1;
+    options = [];
+    ending = check_game_over(game);
+
+    show_board();
+    show_moves();
+    show_status();
+    show_end();
+
+    if (ending.over) {
+      if (ending.result === 'draw') play_sound('draw');
+      else if (ending.result === 'white') play_sound('win');
+      else play_sound('lose');
+    } else if (in_check(game, game.turn)) {
+      play_sound('check');
+    } else if (move.promo) {
+      play_sound('promote');
+    } else if (move.flag === 'castle_short' || move.flag === 'castle_long') {
+      play_sound('castle');
+    } else if (was_capture) {
+      play_sound('capture');
+    } else {
+      play_sound(color === me ? 'move' : 'bot_move');
+    }
+  }
+
+  function bot_turn() {
+    if (ending.over || game.turn === me) return;
+    thinking = true;
+    show_status();
+    setTimeout(() => {
+      const move = bot_move(game, game.turn, bot_level);
+      thinking = false;
+      if (move) {
+        play_move(move);
+      } else {
+        ending = check_game_over(game);
+        show_status();
+        show_end();
+      }
+    }, 350);
+  }
+
+  function try_move(from, to) {
+    const matches = options.filter(m => m.from === from && m.to === to);
+    if (matches.length === 0) return false;
+
+    if (matches.some(m => m.promo)) {
+      ask_promo(matches);
+      return true;
+    }
+    play_move(matches[0]);
+    setTimeout(bot_turn, 60);
+    return true;
+  }
+
+  function ask_promo(matches) {
+    promo_div.innerHTML = '';
+    for (const piece of [5, 4, 3, 2]) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'promotion-button';
+      button.textContent = piece_icons[piece];
+      button.addEventListener('click', () => {
+        play_sound('click');
+        promo_div.hidden = true;
+        const move = matches.find(m => m.promo === piece);
+        if (move) {
+          play_move(move);
+          setTimeout(bot_turn, 60);
+        }
+      });
+      promo_div.appendChild(button);
+    }
+    promo_div.hidden = false;
+  }
+
+  board_div.addEventListener('click', event => {
+    const clicked = event.target.closest('.square');
+    if (!clicked || thinking || ending.over || game.turn !== me) return;
+
+    const square = Number(clicked.dataset.square);
+
+    if (picked >= 0 && try_move(picked, square)) return;
+
+    const piece = game.board[square];
+    if (piece !== 0 && Math.sign(piece) === me) {
+      picked = square;
+      options = get_moves(game, me).filter(m => m.from === square);
+      play_sound('select');
+    } else {
+      if (picked >= 0) play_sound(square === picked ? 'deselect' : 'illegal');
+      picked = -1;
+      options = [];
+    }
+    show_board();
+  });
+
+  function restart() {
+    play_sound('new_game');
+    game = new_game();
+    move_names = [];
+    move_list = [];
+    last_move = null;
+    picked = -1;
+    options = [];
+    thinking = false;
+    promo_div.hidden = true;
+    ending = check_game_over(game);
+    show_board();
+    show_moves();
+    show_status();
+    show_end();
+  }
+
+  part('new-game').addEventListener('click', restart);
+  part('play-again').addEventListener('click', restart);
+  part('sound').addEventListener('click', () => {
+    part('sound').textContent = toggle_sound() ? 'Sound: on' : 'Sound: off';
+  });
+  part('flip').addEventListener('click', () => {
+    play_sound('flip');
+    flipped = !flipped;
+    show_board();
+  });
+
+  mark_level();
+  restart();
+}
+
+const game_box = document.getElementById('chess-game');
+if (game_box) start_chess_game(game_box);
+  </script>
+</body>
+</html>
