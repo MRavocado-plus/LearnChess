@@ -61,18 +61,18 @@ You can play here through this link "will be provided soon"
 
 # How it works
 
-## Index.html
+### Index.html
 
-## Style.css
+### Style.css
 
-## Engine.js
+### Engine.js
 
-## Sounds.js
+### Sounds.js
 
-## Moves.js
+### Moves.js
 
-## Reviews.js
+### Reviews.js
 
-## Pieces.js
+### Pieces.js
 
 
