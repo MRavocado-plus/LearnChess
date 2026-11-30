@@ -3,7 +3,7 @@
 A light wieght browser  based chess game that you can play vs a bot with 10 levels difficulties and get a review after your match
 built with HTML, CSS and JavaScript.
 
-
+## AI use declaration 
 
 ## Features
 1- 10 levels bot difficulty 
