@@ -59,7 +59,7 @@ You can play here through this link "will be provided soon"
 3- get reviewed: yes it supports brilliant moves, great,  mistakes, inaccuracy and blunders !!
 
 
-### How it works
+# How it works
 
 ## Index.html
 
