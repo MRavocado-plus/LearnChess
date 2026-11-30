@@ -95,3 +95,132 @@ function start_chess_game(container) {
     });
     levels_div.appendChild(button);
   }
+function mark_level() {
+    for (const button of levels_div.children) {
+      button.classList.toggle('active', Number(button.dataset.level) === bot_level);
+    }
+  }
+
+  function square_for(row, col) {
+    const file = flipped ? 7 - col : col;
+    const rank = flipped ? row : 7 - row;
+    return rank * 8 + file;
+  }
+
+  function show_board() {
+    let html = '';
+    for (let row = 0; row < 8; row++) {
+      for (let col = 0; col < 8; col++) {
+        const square = square_for(row, col);
+        const piece = game.board[square];
+        const is_light = (row + col) % 2 === 0;
+
+        let classes = 'square ' + (is_light ? 'light' : 'dark');
+        if (square === picked) classes += ' selected';
+        if (last_move && (square === last_move.from || square === last_move.to)) classes += ' last-move';
+
+        const move = options.find(m => m.to === square);
+        if (move) classes += (move.captured || move.flag === 'ep') ? ' can-capture' : ' can-move';
+
+        const is_king = piece && Math.abs(piece) === 6;
+        if (is_king && game.turn === Math.sign(piece) && in_check(game, Math.sign(piece))) classes += ' in-check';
+
+        html += `<div class="${classes}" data-square="${square}">`;
+        if (col === 0) html += `<span class="rank-label">${flipped ? row + 1 : 8 - row}</span>`;
+        if (row === 7) html += `<span class="file-label">${'abcdefgh'[flipped ? 7 - col : col]}</span>`;
+        if (piece) {
+          const side = piece > 0 ? 'white-piece' : 'black-piece';
+          html += `<span class="piece ${side}">${piece_icons[Math.abs(piece)]}</span>`;
+        }
+        html += '</div>';
+      }
+    }
+    board_div.innerHTML = html;
+  }
+
+  function show_status() {
+    if (ending.over) {
+      status_div.textContent = '';
+    } else if (thinking) {
+      status_div.textContent = 'Bot is thinking...';
+    } else {
+      status_div.textContent = game.turn === me ? 'Your move' : 'Bot to move';
+    }
+  }
+
+  function show_moves() {
+    let html = '';
+    for (let i = 0; i < move_list.length; i += 2) {
+      const white_move = move_list[i];
+      const black_move = move_list[i + 1];
+      html += `<div class="move-row"><span class="move-number">${i / 2 + 1}.</span>` +
+        `<span class="move-cell">${white_move.notation}</span>` +
+        `<span class="move-cell">${black_move ? black_move.notation : ''}</span></div>`;
+    }
+    moves_div.innerHTML = html;
+    moves_div.scrollTop = moves_div.scrollHeight;
+  }
+
+  function badge(kind) {
+    return `<span class="badge ${kind}">${icons[kind] || ''}</span>`;
+  }
+
+  function count_ratings(color) {
+    const counts = {};
+    for (const move of move_list) {
+      if (move.color === color) counts[move.review.cls] = (counts[move.review.cls] || 0) + 1;
+    }
+    return counts;
+  }
+
+  function good_percent(counts) {
+    const good_kinds = ['brilliant', 'great', 'best', 'good', 'book'];
+    let good = 0, total = 0;
+    for (const [kind] of review_rows) {
+      total += counts[kind] || 0;
+      if (good_kinds.includes(kind)) good += counts[kind] || 0;
+    }
+    return total === 0 ? 0 : Math.round((100 * good) / total);
+  }
+
+  function move_cell(move) {
+    if (!move) return '<td></td>';
+    const rating = move.review;
+    const bad = rating.cls === 'inaccuracy' || rating.cls === 'mistake' || rating.cls === 'blunder';
+    const note = bad ? `${rating.label}. Better: ${rating.best_notation}` : rating.label;
+    return `<td>${badge(rating.cls)} <b>${move.notation}</b><div class="note">${note}</div></td>`;
+  }
+
+  function show_review() {
+    if (!ending.over) {
+      review_div.hidden = true;
+      review_div.innerHTML = '';
+      return;
+    }
+
+    const my_counts = count_ratings(white);
+    const bot_counts = count_ratings(black);
+
+    let count_rows = '';
+    for (const [kind, name] of review_rows) {
+      count_rows += `<tr><td>${badge(kind)} ${name}</td><td>${my_counts[kind] || 0}</td><td>${bot_counts[kind] || 0}</td></tr>`;
+    }
+
+    let history_rows = '';
+    for (let i = 0; i < move_list.length; i += 2) {
+      history_rows += `<tr><td class="move-number">${i / 2 + 1}.</td>${move_cell(move_list[i])}${move_cell(move_list[i + 1])}</tr>`;
+    }
+
+    review_div.innerHTML = `
+      <h3 class="review-title">Game review</h3>
+      <p class="review-summary">Level ${bot_level}. Moves rated good or better: you ${good_percent(my_counts)}%, bot ${good_percent(bot_counts)}%.</p>
+      <div class="review-columns">
+        <table class="review-table counts">
+          <tr><th>Rating</th><th>You</th><th>Bot</th></tr>${count_rows}
+        </table>
+        <table class="review-table history">
+          <tr><th></th><th>You (White)</th><th>Bot (Black)</th></tr>${history_rows}
+        </table>
+      </div>`;
+    review_div.hidden = false;
+  }
