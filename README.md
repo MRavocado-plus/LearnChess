@@ -68,7 +68,7 @@ Pawn lapse: [pawn](https://lapse.hackclub.com/timelapse/4odOFy3fC_dd)
 
 Rook lapse: [rook](https://lapse.hackclub.com/timelapse/c6uJ98ARlYvq)
 
-Knight lapse:
+Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx) 
 
 Bishop lapse:
 
