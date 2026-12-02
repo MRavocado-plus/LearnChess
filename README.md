@@ -1,9 +1,9 @@
 # Chess bot and reviewer 
 
 A light wieght browser  based chess game that you can play vs a bot with 10 levels difficulties and get a review after your match
-built with HTML, CSS and JavaScript.
 
 ## AI use declaration 
+As usual AI was used only to know what 3d software is better to costumize the chess pieces, for now.
 
 ## Features
 1- 10 levels bot difficulty 
@@ -63,6 +63,18 @@ You can play here through this link "will be provided soon"
 
 
 ## Creation process
+
+Pawn lapse: [pawn](https://lapse.hackclub.com/timelapse/4odOFy3fC_dd)
+
+Rook lapse: [rook](https://lapse.hackclub.com/timelapse/c6uJ98ARlYvq)
+
+Knight lapse:
+
+Bishop lapse:
+
+Queen lapse:
+
+King lapse: 
 
 
 # How it works
