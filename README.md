@@ -72,7 +72,7 @@ Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx)
 
 Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
 
-Queen lapse:
+Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
 
 King lapse: 
 
