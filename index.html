@@ -8,10 +8,10 @@
 </head>
 <body>
   <main class="page">
-    <h1>play chess vs a bot, 10 levels</h1>
+    <h1>chess vs a bot with 10 levels</h1>
     <p class="intro">
-        you always play as white, pick a difficulty from 1 to 10
-        and then get a free review after your game
+      you always play as white, pick a difficulty from 1 to 10
+      and then get a free review after your game
     </p>
 
     <div id="chess-game"></div>
@@ -30,10 +30,10 @@ function start_chess_game(container) {
 
   let game = new_game();
   let bot_level = 5;
-  let flipped = false; 
-  let picked = -1; 
-  let options = []; 
-  let move_list = [];  
+  let flipped = false;
+  let picked = -1;
+  let options = [];
+  let move_list = [];
   let move_names = [];
   let thinking = false;
   let last_move = null;
@@ -88,7 +88,7 @@ function start_chess_game(container) {
     button.className = 'level-button';
     button.textContent = String(level);
     button.dataset.level = String(level);
-    button.addEventListener('click', () => { 
+    button.addEventListener('click', () => {
       bot_level = level;
       play_level_sound(level);
       mark_level();
@@ -130,22 +130,23 @@ function start_chess_game(container) {
         if (col === 0) html += `<span class="rank-label">${flipped ? row + 1 : 8 - row}</span>`;
         if (row === 7) html += `<span class="file-label">${'abcdefgh'[flipped ? 7 - col : col]}</span>`;
         if (piece) {
-          const side = piece > 0 ? 'white-piece' : 'black-piece';
-          html += `<span class="piece ${side}">${piece_icons[Math.abs(piece)]}</span>`;
+          html += piece_html(piece);  
         }
-        html += '</div>';
+        html += '</div>';  
       }
     }
-    board_div.innerHTML = html;
+    board_div.innerHTML = html; 
   }
+
+  when_piece_loads = show_board;  
 
   function show_status() {
     if (ending.over) {
-      status_div.textContent = '';
+      status_div.textContent = ''; 
     } else if (thinking) {
-      status_div.textContent = 'the bot is grinding his artificial brain...';
+      status_div.textContent = 'Bot is thinking...';
     } else {
-      status_div.textContent = game.turn === me ? 'Your move G' : 'Bot to move';
+      status_div.textContent = game.turn === me ? 'Your move' : 'Bot to move';
     }
   }
 
@@ -214,7 +215,7 @@ function start_chess_game(container) {
 
     review_div.innerHTML = `
       <h3 class="review-title">Game review</h3>
-      <p class="review-summary">Level ${bot_level}. Moves rated good or better: you ${good_percent(my_counts)}%, bot ${good_percent(bot_counts)}%.</p>
+      <p class="review-summary">Level ${bot_level}. moves rated good or better: you ${good_percent(my_counts)}%, bot ${good_percent(bot_counts)}%.</p>
       <div class="review-columns">
         <table class="review-table counts">
           <tr><th>Rating</th><th>You</th><th>Bot</th></tr>${count_rows}
@@ -238,11 +239,11 @@ function start_chess_game(container) {
       title = 'Draw';
       text = 'By ' + ending.reason + '.';
     } else if (ending.result === 'white') {
-      title = 'gg bro win is yours';
-      text = 'checkmate!!'
+      title = 'You win!';
+      text = 'Checkmate.';
     } else {
       title = 'bot wins';
-      text = 'checkmate, maybe try to drop the level of the bot';
+      text = 'checkmate. drop the level and make it easy for u :)';
     }
     part('overlay-title').textContent = title;
     part('overlay-text').textContent = text;
@@ -257,8 +258,8 @@ function start_chess_game(container) {
 
     const was_capture = move.captured !== 0 || move.flag === 'ep';
     game = do_move(game, move);
-    move_names.push(notation); 
-    move_list.push({ notation, review , color });
+    move_names.push(notation);
+    move_list.push({ notation, review, color });
     last_move = move;
     picked = -1;
     options = [];
@@ -359,22 +360,21 @@ function start_chess_game(container) {
   });
 
   function restart() {
-    play_sound('new_game');
-    game = new_game();
+    play_sound('new_game'); 
+    game = new_game(); 
     move_names = [];
-    move_list = [];
-    last_move = null;
-    picked = -1;
-    options = [];
-    thinking = false;
-    promo_div.hidden = true;
-    ending = check_game_over(game);
-    show_board();
-    show_moves();
-    show_status();
-    show_end();
+    move_list = [];   
+    last_move = null; 
+    picked = -1; 
+    options = []; 
+    thinking = false; 
+    promo_div.hidden = true;  
+    ending = check_game_over(game); 
+    show_board(); 
+    show_moves(); 
+    show_status(); 
+    show_end();               
   }
-
   part('new-game').addEventListener('click', restart);
   part('play-again').addEventListener('click', restart);
   part('sound').addEventListener('click', () => {
