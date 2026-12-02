@@ -70,7 +70,7 @@ Rook lapse: [rook](https://lapse.hackclub.com/timelapse/c6uJ98ARlYvq)
 
 Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx) 
 
-Bishop lapse:
+Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
 
 Queen lapse:
 
