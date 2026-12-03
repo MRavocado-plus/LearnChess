@@ -98,7 +98,8 @@ Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
 <img width="115" height="230" alt="wq (1)" src="https://github.com/user-attachments/assets/413234e4-9685-417d-998d-acc3fd11a782" />
 
 
-King lapse: [kind](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
+King lapse: [king](<img width="201" height="404" alt="wkg" src="https://github.com/user-attachments/assets/571c7607-721f-4579-93db-978e24102a76" />
+)
 
 <img width="100" height="200" alt="wkg" src="https://github.com/user-attachments/assets/775221b4-f4e2-493a-9a88-6ddaafcb08a6" />
 
