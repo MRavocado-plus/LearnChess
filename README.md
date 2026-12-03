@@ -86,7 +86,8 @@ Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
 
 Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
 
-<img width="231" height="462" alt="wq" src="https://github.com/user-attachments/assets/b5ac5053-b04a-4cf1-991d-0d3f5d18bb1a" />
+<img width="231" height="462" alt="wq (1)" src="https://github.com/user-attachments/assets/413234e4-9685-417d-998d-acc3fd11a782" />
+
 
 
 King lapse: 
