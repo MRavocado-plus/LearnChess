@@ -8,7 +8,7 @@ Ai was used to know what software is good to design pieces, to know how to start
 ## SOUNDS AND ASSETS USED
 
 
-sounds were downloaded from open source [website](https://www.myinstants.com/) without without authors like [ryan](https://www.myinstants.com/en/profile/dongchan_ryan/uploaded/) and much more this project would have been incomplete or in a worse state
+sounds were downloaded from open source [website](https://www.myinstants.com/) and without authors like [ryan](https://www.myinstants.com/en/profile/dongchan_ryan/uploaded/) and much more this project would have been incomplete or in a worse state
 
 assets like pieces were created by me as a screen shot and a short lapse video of each piece is listed down below
 
@@ -95,7 +95,7 @@ Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
 
 Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
 
-<img width="231" height="462" alt="wq (1)" src="https://github.com/user-attachments/assets/413234e4-9685-417d-998d-acc3fd11a782" />
+<img width="115" height="230" alt="wq (1)" src="https://github.com/user-attachments/assets/413234e4-9685-417d-998d-acc3fd11a782" />
 
 
 King lapse: [kind](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
