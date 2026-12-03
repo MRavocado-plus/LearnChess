@@ -27,6 +27,9 @@ assets like pieces were created by me as a screen shot and a short lapse video o
 4- completely free!!
 
 
+5- levy rozman screams when you sacrifice a piece :sob: 
+
+
 
 ## post-game Review System
 
