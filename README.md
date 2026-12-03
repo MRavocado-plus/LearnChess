@@ -5,6 +5,15 @@ A light wieght browser  based chess game that you can play vs a bot with 10 leve
 ## AI use declaration 
 Ai was used to know what software is good to design pieces, to know how to start with the engine, know bugs and solve them, project  and idea are mine 
 
+## SOUNDS AND ASSETS USED
+
+
+sounds were downloaded from open source [website](https://www.myinstants.com/) without without authors like [ryan](https://www.myinstants.com/en/profile/dongchan_ryan/uploaded/) and much more this project would have been incomplete or in a worse state
+
+assets like pieces were created by me as a screen shot and a short lapse video of each piece is listed down below
+
+
+
 ## Features
 1- 10 levels bot difficulty 
 
@@ -92,7 +101,6 @@ Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
 King lapse: [kind](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
 
 <img width="201" height="404" alt="wkg" src="https://github.com/user-attachments/assets/775221b4-f4e2-493a-9a88-6ddaafcb08a6" />
-
 
 
 
