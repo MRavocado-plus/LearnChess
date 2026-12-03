@@ -3,7 +3,7 @@
 A light wieght browser  based chess game that you can play vs a bot with 10 levels difficulties and get a review after your match
 
 ## AI use declaration 
-As usual AI was used only to know what 3d software is better to costumize the chess pieces, for now.
+Ai was used to know what software is good to design pieces, to know how to start with the engine, know bugs and solve them, project  and idea are mine 
 
 ## Features
 1- 10 levels bot difficulty 
@@ -68,6 +68,9 @@ Pawn lapse: [pawn](https://lapse.hackclub.com/timelapse/4odOFy3fC_dd)
 
 Rook lapse: [rook](https://lapse.hackclub.com/timelapse/c6uJ98ARlYvq)
 
+<img width="257" height="327" alt="wr" src="https://github.com/user-attachments/assets/1158ab96-57ec-47b7-be4a-a895b4c5570b" />
+
+
 Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx) 
 
 Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
@@ -81,16 +84,43 @@ King lapse:
 
 ### Index.html
 
+1-
+
+2-
+
 ### Style.css
+
+1-
+
+2-
 
 ### Engine.js
 
+1-
+
+2-
+
 ### Sounds.js
+
+1-
+
+2-
 
 ### Moves.js
 
+1-
+
+2-
+
 ### Reviews.js
+
+1-
+
+2-
 
 ### Pieces.js
 
+1-
+
+2-
 
