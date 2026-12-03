@@ -10,8 +10,8 @@
   <main class="page">
     <h1>chess vs a bot with 10 levels</h1>
     <p class="intro">
-      you always play as white, pick a difficulty from 1 to 10
-      and then get a free review after your game
+      you always play as white, pick a bot level from 1 (beginner) to 10 (hard) and play
+      When the game ends you can get a full review of every move to learn from it
     </p>
 
     <div id="chess-game"></div>
@@ -60,7 +60,8 @@ function start_chess_game(container) {
             <div class="overlay-card">
               <div class="overlay-title" data-part="overlay-title"></div>
               <div class="overlay-text" data-part="overlay-text"></div>
-              <button type="button" class="chess-button primary" data-part="play-again">Play again</button>
+              <button type="button" class="chess-button primary" data-part="review-game">Review game</button>
+              <button type="button" class="chess-button" data-part="play-again">Play again</button>
             </div>
           </div>
           <div class="promotion-picker" data-part="promotion" hidden></div>
@@ -81,6 +82,10 @@ function start_chess_game(container) {
   const promo_div = part('promotion');
   const review_div = part('review');
   const levels_div = part('levels');
+  const play_area_div = container.querySelector('.play-area');
+  const level_picker_div = container.querySelector('.level-picker');
+  let review_index = 0;
+  let reviewing = false;
 
   for (let level = 1; level <= 10; level++) {
     const button = document.createElement('button');
@@ -130,19 +135,19 @@ function start_chess_game(container) {
         if (col === 0) html += `<span class="rank-label">${flipped ? row + 1 : 8 - row}</span>`;
         if (row === 7) html += `<span class="file-label">${'abcdefgh'[flipped ? 7 - col : col]}</span>`;
         if (piece) {
-          html += piece_html(piece);  
+          html += piece_html(piece);
         }
-        html += '</div>';  
+        html += '</div>';
       }
     }
-    board_div.innerHTML = html; 
+    board_div.innerHTML = html;
   }
 
-  when_piece_loads = show_board;  
+  when_piece_loads = show_board;
 
   function show_status() {
     if (ending.over) {
-      status_div.textContent = ''; 
+      status_div.textContent = '';
     } else if (thinking) {
       status_div.textContent = 'Bot is thinking...';
     } else {
@@ -185,51 +190,130 @@ function start_chess_game(container) {
     return total === 0 ? 0 : Math.round((100 * good) / total);
   }
 
-  function move_cell(move) {
-    if (!move) return '<td></td>';
-    const rating = move.review;
-    const bad = rating.cls === 'inaccuracy' || rating.cls === 'mistake' || rating.cls === 'blunder';
-    const note = bad ? `${rating.label}. Better: ${rating.best_notation}` : rating.label;
-    return `<td>${badge(rating.cls)} <b>${move.notation}</b><div class="note">${note}</div></td>`;
+  function show_game_screen() {
+    reviewing = false;
+    review_div.hidden = true;
+    review_div.innerHTML = '';
+    play_area_div.hidden = false;
+    level_picker_div.hidden = false;
   }
 
-  function show_review() {
-    if (!ending.over) {
-      review_div.hidden = true;
-      review_div.innerHTML = '';
+  function start_review() {
+    reviewing = true;
+    play_area_div.hidden = true;
+    level_picker_div.hidden = true;
+    overlay_div.hidden = true;
+    review_div.hidden = false;
+    review_div.innerHTML = `<div class="loading-box"><div class="loading-title">Reviewing your game...</div>
+      <div class="loading-bar"><div class="loading-fill" data-part="loading-fill"></div></div>
+      <div class="loading-text" data-part="loading-text"></div></div>`;
+    review_next_move(0);
+  }
+
+  function review_next_move(i) {
+    if (!reviewing) return;
+    if (i >= move_list.length) {
+      review_index = move_list.length;
+      show_review_screen();
       return;
     }
+    const item = move_list[i];
+    item.review = review_move(item.before, item.move, item.color, move_names.slice(0, i)) ||
+      { cls: 'good', label: 'Good', cpl: 0, best_notation: item.notation };
+    part('loading-fill').style.width = Math.round((100 * (i + 1)) / move_list.length) + '%';
+    part('loading-text').textContent = 'Move ' + (i + 1) + ' of ' + move_list.length;
+    setTimeout(() => review_next_move(i + 1), 10);
+  }
 
+  function review_board_html() {
+    const item = review_index > 0 ? move_list[review_index - 1] : null;
+    const state = item ? item.after : move_list[0].before;
+    let html = '';
+    for (let row = 0; row < 8; row++) {
+      for (let col = 0; col < 8; col++) {
+        const square = square_for(row, col);
+        const piece = state.board[square];
+        let classes = 'square ' + ((row + col) % 2 === 0 ? 'light' : 'dark');
+        if (item && (square === item.move.from || square === item.move.to)) classes += ' last-move';
+        html += `<div class="${classes}">`;
+        if (col === 0) html += `<span class="rank-label">${flipped ? row + 1 : 8 - row}</span>`;
+        if (row === 7) html += `<span class="file-label">${'abcdefgh'[flipped ? 7 - col : col]}</span>`;
+        if (piece) html += piece_html(piece);
+        if (item && square === item.move.to) {
+          html += `<span class="square-badge badge ${item.review.cls}">${icons[item.review.cls]}</span>`;
+        }
+        html += '</div>';
+      }
+    }
+    return html;
+  }
+
+  function review_text_html() {
+    if (review_index === 0) {
+      return '<div class="review-move">Start of the game</div><p class="review-sentence">Press Next to go through every move.</p>';
+    }
+    const item = move_list[review_index - 1];
+    const number = Math.ceil(review_index / 2);
+    const side = item.color === white ? 'You' : 'Bot';
+    return `<div class="review-move">${number}. ${item.notation} <span class="review-side">(${side})</span></div>
+      <div class="review-rating">${badge(item.review.cls)} ${item.review.label}</div>
+      <p class="review-sentence">${describe_move(item.review, item.notation)}</p>`;
+  }
+
+  function review_counts_html() {
     const my_counts = count_ratings(white);
     const bot_counts = count_ratings(black);
-
-    let count_rows = '';
+    let rows = '';
     for (const [kind, name] of review_rows) {
-      count_rows += `<tr><td>${badge(kind)} ${name}</td><td>${my_counts[kind] || 0}</td><td>${bot_counts[kind] || 0}</td></tr>`;
+      rows += `<tr><td>${badge(kind)} ${name}</td><td>${my_counts[kind] || 0}</td><td>${bot_counts[kind] || 0}</td></tr>`;
     }
+    return `<p class="review-summary">Level ${bot_level}. Moves rated good or better: you ${good_percent(my_counts)}%, bot ${good_percent(bot_counts)}%.</p>
+      <table class="review-table counts">
+        <tr><th>Rating</th><th>You</th><th>Bot</th></tr>${rows}
+      </table>`;
+  }
 
-    let history_rows = '';
-    for (let i = 0; i < move_list.length; i += 2) {
-      history_rows += `<tr><td class="move-number">${i / 2 + 1}.</td>${move_cell(move_list[i])}${move_cell(move_list[i + 1])}</tr>`;
-    }
-
+  function show_review_screen() {
+    const last = move_list.length;
     review_div.innerHTML = `
       <h3 class="review-title">Game review</h3>
-      <p class="review-summary">Level ${bot_level}. moves rated good or better: you ${good_percent(my_counts)}%, bot ${good_percent(bot_counts)}%.</p>
-      <div class="review-columns">
-        <table class="review-table counts">
-          <tr><th>Rating</th><th>You</th><th>Bot</th></tr>${count_rows}
-        </table>
-        <table class="review-table history">
-          <tr><th></th><th>You (White)</th><th>Bot (Black)</th></tr>${history_rows}
-        </table>
+      <div class="review-layout">
+        <div class="board-holder"><div class="board" data-part="review-board">${review_board_html()}</div></div>
+        <div class="review-side-panel">
+          <div data-part="review-text">${review_text_html()}</div>
+          <div class="review-buttons">
+            <button type="button" class="chess-button" data-part="r-first"${review_index === 0 ? ' disabled' : ''}>|&lt;</button>
+            <button type="button" class="chess-button" data-part="r-back"${review_index === 0 ? ' disabled' : ''}>Back</button>
+            <button type="button" class="chess-button" data-part="r-next"${review_index === last ? ' disabled' : ''}>Next</button>
+            <button type="button" class="chess-button" data-part="r-last"${review_index === last ? ' disabled' : ''}>&gt;|</button>
+          </div>
+          ${review_counts_html()}
+          <button type="button" class="chess-button" data-part="r-close">Back to game</button>
+        </div>
       </div>`;
-    review_div.hidden = false;
+    part('r-first').addEventListener('click', () => go_to_review_move(0));
+    part('r-back').addEventListener('click', () => go_to_review_move(review_index - 1));
+    part('r-next').addEventListener('click', () => go_to_review_move(review_index + 1));
+    part('r-last').addEventListener('click', () => go_to_review_move(last));
+    part('r-close').addEventListener('click', () => {
+      show_game_screen();
+      show_end();
+    });
   }
+
+  function go_to_review_move(index) {
+    review_index = Math.max(0, Math.min(move_list.length, index));
+    show_review_screen();
+  }
+
+  document.addEventListener('keydown', event => {
+    if (!reviewing || !move_list[0] || !move_list[0].review) return;
+    if (event.key === 'ArrowRight') go_to_review_move(review_index + 1);
+    if (event.key === 'ArrowLeft') go_to_review_move(review_index - 1);
+  });
 
   function show_end() {
     promo_div.hidden = true;
-    show_review();
     if (!ending.over) {
       overlay_div.hidden = true;
       return;
@@ -239,27 +323,39 @@ function start_chess_game(container) {
       title = 'Draw';
       text = 'By ' + ending.reason + '.';
     } else if (ending.result === 'white') {
-      title = 'You win!';
-      text = 'Checkmate.';
+      title = 'YOU WON BGRO GG!';
+      text = 'Checkmate, you can review the game to see how well you played';
     } else {
-      title = 'bot wins';
-      text = 'checkmate. drop the level and make it easy for u :)';
+      title = 'bot wins bro, disappointing...';
+      text = 'Checkmate. Drop the level and try again, meh.';
     }
     part('overlay-title').textContent = title;
     part('overlay-text').textContent = text;
     overlay_div.hidden = false;
   }
 
+  function sacrifice_kind(move, color) {
+    const kind = Math.abs(move.piece);
+    if (kind < 2 || kind > 5) return '';
+    if (move.captured && piece_value[Math.abs(move.captured)] >= piece_value[kind]) return '';
+    let cheapest = Infinity;
+    for (const reply of all_moves(game, -color)) {
+      if (reply.to === move.to) cheapest = Math.min(cheapest, piece_value[Math.abs(reply.piece)]);
+    }
+    if (cheapest >= piece_value[kind]) return '';
+    return ['', '', 'sac_knight', 'sac_bishop', 'sac_rook', 'sac_queen'][kind];
+  }
+
   function play_move(move) {
     const color = game.turn;
     const notation = move_text(game, move);
-    const review = review_move(game, move, color, move_names) ||
-      { cls: 'good', label: 'Good', best_notation: notation };
+    const before = game;
 
     const was_capture = move.captured !== 0 || move.flag === 'ep';
     game = do_move(game, move);
+    const sacrifice = sacrifice_kind(move, color);
     move_names.push(notation);
-    move_list.push({ notation, review, color });
+    move_list.push({ notation, color, move, before, after: game, review: null });
     last_move = move;
     picked = -1;
     options = [];
@@ -280,6 +376,8 @@ function start_chess_game(container) {
       play_sound('promote');
     } else if (move.flag === 'castle_short' || move.flag === 'castle_long') {
       play_sound('castle');
+    } else if (sacrifice) {
+      play_sound(sacrifice);
     } else if (was_capture) {
       play_sound('capture');
     } else {
@@ -360,30 +458,33 @@ function start_chess_game(container) {
   });
 
   function restart() {
-    play_sound('new_game'); 
-    game = new_game(); 
+    play_sound('new_game');
+    show_game_screen();
+    game = new_game();
     move_names = [];
-    move_list = [];   
-    last_move = null; 
-    picked = -1; 
-    options = []; 
-    thinking = false; 
-    promo_div.hidden = true;  
-    ending = check_game_over(game); 
-    show_board(); 
+    move_list = [];
+    last_move = null;
+    picked = -1;
+    options = [];
+    thinking = false;
+    promo_div.hidden = true;
+    ending = check_game_over(game);
+    show_board();
     show_moves(); 
-    show_status(); 
-    show_end();               
+    show_status();
+    show_end(); 
   }
+
   part('new-game').addEventListener('click', restart);
-  part('play-again').addEventListener('click', restart);
-  part('sound').addEventListener('click', () => {
+  part('review-game').addEventListener('click', start_review); 
+  part('play-again').addEventListener('click', restart); 
+  part('sound').addEventListener('click', () => { 
     part('sound').textContent = toggle_sound() ? 'Sound: on' : 'Sound: off';
   });
   part('flip').addEventListener('click', () => {
-    play_sound('flip');
-    flipped = !flipped;
-    show_board();
+    play_sound('flip'); 
+    flipped = !flipped; 
+    show_board(); 
   });
 
   mark_level();
