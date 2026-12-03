@@ -66,16 +66,28 @@ You can play here through this link "will be provided soon"
 
 Pawn lapse: [pawn](https://lapse.hackclub.com/timelapse/4odOFy3fC_dd)
 
+<img width="191" height="280" alt="wp" src="https://github.com/user-attachments/assets/a488712e-8498-4cc0-879a-a37835d1ef9a" />
+
+
 Rook lapse: [rook](https://lapse.hackclub.com/timelapse/c6uJ98ARlYvq)
 
 <img width="257" height="327" alt="wr" src="https://github.com/user-attachments/assets/1158ab96-57ec-47b7-be4a-a895b4c5570b" />
 
 
-Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx) 
+Knight lapse: [knight](https://lapse.hackclub.com/timelapse/dop1w6ucbFBx)
+
+<img width="305" height="431" alt="wk" src="https://github.com/user-attachments/assets/c8783050-2ab2-4ee1-9028-9ce8de0fcfa7" />
+
 
 Bishop lapse: [bishop](https://lapse.hackclub.com/timelapse/5KPB7eyJJKWq)
 
+<img width="295" height="408" alt="wb" src="https://github.com/user-attachments/assets/68f7e9a5-85b3-4404-ae7d-bc7d3a999856" />
+
+
 Queen lapse: [queen](https://lapse.hackclub.com/timelapse/xchnnTpfMVzo)
+
+<img width="231" height="462" alt="wq" src="https://github.com/user-attachments/assets/b5ac5053-b04a-4cf1-991d-0d3f5d18bb1a" />
+
 
 King lapse: 
 
