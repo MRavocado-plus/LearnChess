@@ -115,9 +115,15 @@ King lapse: [king](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
 
 ### Index.html
 
-1-
+1- the entire UI and HUD, for example the title and intro
 
-2-
+2- you always start as white  " const me = white; "  
+
+3- implemented the buttons and then the functionality of each
+
+4- the overlay of the chess board control and borders with the css 
+
+5- shows the availble moves of your position
 
 ### Style.css
 
@@ -127,19 +133,28 @@ King lapse: [king](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
 
 ### Engine.js
 
-1-
+1- assigned the score of each piece and how it should be treated
 
-2-
+
+2- the time of each level has been increased and the mistake percentage has been reduced to make it harder
+
+
+3- assigned the position of each piece and to be aware of the rules
+
+
+4- it can calculate up to 8 moves scenario 
 
 ### Sounds.js
 
-1-
+1- define each term with the sound file
 
-2-
+2- make the funciotnality of when to play each move as sacrificing  and illegal moves
+
 
 ### Moves.js
 
-1-
+1- the rules of each piece and how it should work for both the human and the pc and illegal moves will siren a warning 
+
 
 2-
 
@@ -151,7 +166,15 @@ King lapse: [king](https://lapse.hackclub.com/timelapse/xRji9aRiJ1w4)
 
 ### Pieces.js
 
-1-
+1- first shows all the pieces in the start  of a new game 
 
-2-
+2- defined castling
+
+3- defined knight and king jumps and strafing and the straights 
+
+4- defined each piece with its initial value
+
+5- determined  the value of each piece in every position like a knight in the middle will be more valuable than a trapped bishop 
+
+6- added the assets for every piece
 
